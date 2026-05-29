@@ -1,0 +1,780 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Almanaque Biotônico Fontoura 1952</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:#f7f2e8;
+    color:#1f1f1f;
+    overflow-x:hidden;
+}
+
+img{
+    width:100%;
+    display:block;
+}
+
+section{
+    padding:90px 8%;
+}
+
+/* HEADER */
+
+header{
+    width:100%;
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:999;
+    backdrop-filter:blur(12px);
+    background:rgba(0,0,0,0.45);
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+}
+
+.logo{
+    color:white;
+    font-family:'Cinzel', serif;
+    font-size:28px;
+    font-weight:bold;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav a{
+    text-decoration:none;
+    color:white;
+    transition:0.3s;
+    font-weight:500;
+}
+
+nav a:hover{
+    color:#f7c45f;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+    url('img/capa1952.png');
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+    color:white;
+    padding:120px 20px;
+}
+
+.hero-content{
+    max-width:950px;
+}
+
+.tag{
+    background:#f7c45f;
+    color:#1f1f1f;
+
+    display:inline-block;
+
+    padding:10px 22px;
+    border-radius:40px;
+
+    font-size:14px;
+    font-weight:600;
+
+    margin-bottom:25px;
+}
+
+.hero h1{
+    font-size:82px;
+    line-height:1.1;
+    font-family:'Cinzel', serif;
+}
+
+.hero p{
+    margin-top:30px;
+    font-size:19px;
+    line-height:1.9;
+    color:#ececec;
+}
+
+.btn{
+    display:inline-block;
+
+    margin-top:40px;
+    padding:16px 38px;
+
+    background:#f7c45f;
+    color:#1f1f1f;
+
+    text-decoration:none;
+
+    border-radius:50px;
+
+    font-weight:700;
+    transition:0.4s;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+}
+
+/* INTRO */
+
+.intro{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.intro-text h2{
+    font-size:52px;
+    margin-bottom:25px;
+    font-family:'Cinzel', serif;
+    color:#5c2407;
+}
+
+.intro-text p{
+    margin-bottom:20px;
+    line-height:1.9;
+    color:#444;
+}
+
+.intro-img img{
+    border-radius:25px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.18);
+}
+
+/* REVISTA */
+
+.revista{
+    background:#ead7b0;
+}
+
+.titulo{
+    text-align:center;
+    margin-bottom:70px;
+}
+
+.titulo h2{
+    font-size:55px;
+    font-family:'Cinzel', serif;
+    color:#5c2407;
+}
+
+.titulo p{
+    margin-top:15px;
+    color:#5f5f5f;
+}
+
+.mag-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+    gap:30px;
+}
+
+.mag-card{
+    background:white;
+    border-radius:24px;
+    overflow:hidden;
+
+    transition:0.4s;
+
+    box-shadow:0 12px 30px rgba(0,0,0,0.08);
+
+    cursor:pointer;
+}
+
+.mag-card:hover{
+    transform:translateY(-10px);
+}
+
+/* GALERIA CARD */
+
+.galeria-card{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:5px;
+
+    padding:8px;
+    background:#f2f2f2;
+}
+
+.galeria-card img{
+    height:120px;
+    object-fit:cover;
+    border-radius:12px;
+    transition:0.3s;
+}
+
+.galeria-card img:hover{
+    transform:scale(1.03);
+}
+
+.mag-content{
+    padding:30px;
+}
+
+.mag-content span{
+    font-size:13px;
+    color:#9e5b1b;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+.mag-content h3{
+    margin-top:15px;
+    margin-bottom:18px;
+    font-size:28px;
+    color:#2a2a2a;
+}
+
+.mag-content p{
+    line-height:1.8;
+    color:#555;
+}
+
+/* POPUP */
+
+.popup{
+    display:none;
+
+    position:fixed;
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.92);
+
+    z-index:9999;
+
+    overflow-y:auto;
+
+    padding:40px;
+}
+
+.popup-conteudo{
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit, minmax(300px,1fr));
+
+    gap:20px;
+
+    margin-top:60px;
+}
+
+.popup-conteudo img{
+    border-radius:18px;
+}
+
+.fechar{
+    position:fixed;
+
+    top:20px;
+    right:40px;
+
+    color:white;
+    font-size:55px;
+
+    cursor:pointer;
+}
+
+/* JECA */
+
+.jeca{
+    display:grid;
+    grid-template-columns:1fr 1.2fr;
+    gap:50px;
+    align-items:center;
+}
+
+.jeca img{
+    border-radius:25px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.18);
+}
+
+.jeca-text h2{
+    font-size:54px;
+    margin-bottom:25px;
+    font-family:'Cinzel', serif;
+    color:#5c2407;
+}
+
+.jeca-text p{
+    line-height:1.9;
+    margin-bottom:20px;
+    color:#444;
+}
+
+/* TIMELINE */
+
+.timeline{
+    background:#2c1a10;
+    color:white;
+}
+
+.timeline .titulo h2{
+    color:white;
+}
+
+.timeline-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:25px;
+}
+
+.timeline-box{
+    background:rgba(255,255,255,0.08);
+    padding:35px;
+    border-radius:20px;
+}
+
+.timeline-box h3{
+    color:#f7c45f;
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.timeline-box p{
+    line-height:1.8;
+}
+
+/* FOOTER */
+
+footer{
+    padding:40px;
+    background:#161616;
+    color:white;
+    text-align:center;
+}
+
+footer h3{
+    margin-bottom:10px;
+    font-size:24px;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:900px){
+
+    nav{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero h1{
+        font-size:52px;
+    }
+
+    .intro,
+    .jeca{
+        grid-template-columns:1fr;
+    }
+
+    .intro-text h2,
+    .titulo h2,
+    .jeca-text h2{
+        font-size:38px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<nav>
+
+<div class="logo">Biotônico 1952</div>
+
+<ul>
+<li><a href="#sobre">Sobre</a></li>
+<li><a href="#revista">Revista</a></li>
+<li><a href="#jeca">Jeca Tatu</a></li>
+<li><a href="#historia">História</a></li>
+</ul>
+
+</nav>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<div class="tag">EDIÇÃO DIGITAL • 1952</div>
+
+<h1>Almanaque Biotônico Fontoura</h1>
+
+<p>
+Uma recriação moderna do famoso almanaque brasileiro de 1952,
+transformando o conteúdo histórico da revista em uma experiência digital.
+</p>
+
+<a href="#sobre" class="btn">Ler Revista</a>
+
+</div>
+
+</section>
+
+<section id="sobre">
+
+<div class="intro">
+
+<div class="intro-text">
+
+<h2>Edição Especial • 1952</h2>
+
+<p>
+Descubra curiosidades incríveis, dicas de saúde,
+passatempos e conteúdos que marcaram gerações.
+</p>
+
+<p>
+O Almanaque Biotônico Fontoura misturava
+entretenimento, informação e cultura popular.
+</p>
+
+</div>
+
+<div class="intro-img">
+<img src="img/revista1952.png">
+</div>
+
+</div>
+
+</section>
+
+<section class="revista" id="revista">
+
+<div class="titulo">
+<h2>Seções da Revista</h2>
+<p>Clique nos cards para abrir as páginas da revista</p>
+</div>
+
+<div class="mag-grid">
+
+<!-- CARD 1 -->
+
+<div class="mag-card" onclick="abrirGaleria('galeria1')">
+
+<div class="galeria-card">
+<img src="img/revista1.png">
+<img src="img/revista2.png">
+<img src="img/revista3.png">
+<img src="img/revista4.png">
+</div>
+
+<div class="mag-content">
+<span>SAÚDE</span>
+
+<h3>Mais força e disposição</h3>
+
+<p>
+Clique para visualizar páginas sobre saúde,
+força e bem-estar.
+</p>
+
+</div>
+
+</div>
+
+<!-- CARD 2 -->
+
+<div class="mag-card" onclick="abrirGaleria('galeria2')">
+
+<div class="galeria-card">
+<img src="img/piada1.png">
+<img src="img/piada2.png">
+
+</div>
+
+<div class="mag-content">
+
+<span>ENTRETENIMENTO</span>
+
+<h3>Piadas e passatempos</h3>
+
+<p>
+Clique para abrir charadas,
+brincadeiras e curiosidades.
+</p>
+
+</div>
+
+</div>
+
+<!-- CARD 3 -->
+
+<div class="mag-card" onclick="abrirGaleria('galeria3')">
+
+<div class="galeria-card">
+<img src="img/agricultura1.png">
+<img src="img/agricultura2.png">
+<img src="img/agricultura3.png">
+ 
+</div>
+
+<div class="mag-content">
+
+<span>CURIOSIDADES</span>
+
+<h3>Calendário lunar</h3>
+
+<p>
+Clique para visualizar conteúdos
+sobre agricultura e clima.
+</p>
+
+</div>
+
+</div>
+
+<!-- CARD 4 -->
+
+<div class="mag-card" onclick="abrirGaleria('galeria4')">
+
+<div class="galeria-card">
+<img src="img/publicidade1.png">
+<img src="img/publicidade2.png">
+<img src="img/publicidade3.png">
+<img src="img/publicidade4.png">
+</div>
+
+<div class="mag-content">
+
+<span>DESTAQUES</span>
+
+<h3>Conteúdos especiais</h3>
+
+<p>
+Receitas, anúncios e páginas especiais
+inspiradas no almanaque original.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- POPUP 1 -->
+
+<div class="popup" id="galeria1">
+
+<span class="fechar" onclick="fecharGaleria('galeria1')">
+&times;
+</span>
+
+<div class="popup-conteudo">
+
+<img src="img/revista1.png">
+<img src="img/revista2.png">
+<img src="img/revista3.png">
+<img src="img/revista4.png">
+<img src="img/revista5.png">
+<img src="img/revista6.png">
+
+</div>
+
+</div>
+
+<!-- POPUP 2 -->
+
+<div class="popup" id="galeria2">
+
+<span class="fechar" onclick="fecharGaleria('galeria2')">
+&times;
+</span>
+
+<div class="popup-conteudo">
+
+<img src="img/piada1.png">
+<img src="img/piada2.png">
+<img src="img/piada3.png">
+<img src="img/piada4.png">
+
+</div>
+
+</div>
+
+<!-- POPUP 3 -->
+
+<div class="popup" id="galeria3">
+
+<span class="fechar" onclick="fecharGaleria('galeria3')">
+&times;
+</span>
+
+<div class="popup-conteudo">
+
+<img src="img/agricultura1.png">
+<img src="img/agricultura2.png">
+<img src="img/agricultura3.png">
+<img src="img/agricultura4.png">
+
+
+</div>
+
+</div>
+
+<!-- POPUP 4 -->
+
+<div class="popup" id="galeria4">
+
+<span class="fechar" onclick="fecharGaleria('galeria4')">
+&times;
+</span>
+
+<div class="popup-conteudo">
+
+<img src="img/publicidade1.png">
+<img src="img/publicidade2.png">
+<img src="img/publicidade3.png">
+<img src="img/publicidade4.png">
+
+</div>
+
+</div>
+
+<section id="jeca">
+
+<div class="jeca">
+
+<img src="img/jeca.png">
+
+<div class="jeca-text">
+
+<h2>Jeca Tatu</h2>
+
+<p>
+Criado por Monteiro Lobato,
+Jeca Tatu se tornou um dos maiores símbolos do almanaque.
+</p>
+
+<p>
+O personagem ajudava a ensinar sobre saúde,
+alimentação e qualidade de vida.
+</p>
+
+<p>
+As histórias mostravam que a falta de energia não era preguiça,
+mas consequência de doenças e má alimentação.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="timeline" id="historia">
+
+<div class="titulo">
+
+<h2>Linha do Tempo</h2>
+
+<p>A evolução do Biotônico Fontoura</p>
+
+</div>
+
+<div class="timeline-container">
+
+<div class="timeline-box">
+<h3>1910</h3>
+<p>Criação do Biotônico Fontoura.</p>
+</div>
+
+<div class="timeline-box">
+<h3>1920</h3>
+<p>Lançamento oficial do almanaque.</p>
+</div>
+
+<div class="timeline-box">
+<h3>1952</h3>
+<p>Período de maior sucesso da revista.</p>
+</div>
+
+<div class="timeline-box">
+<h3>1980</h3>
+<p>Fim da circulação do almanaque.</p>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+
+<h3>Desenvolvido por Murilo Almeida</h3>
+
+<p>Projeto AV2 • Desenvolvimento Web</p>
+
+</footer>
+
+<script>
+
+function abrirGaleria(id){
+    document.getElementById(id).style.display = "block";
+}
+
+function fecharGaleria(id){
+    document.getElementById(id).style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
+
